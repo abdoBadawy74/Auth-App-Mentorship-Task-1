@@ -25,11 +25,11 @@ export async function loginAction(
         });
 
         const result: AuthResponse = await response.json();
-
+        console.log(result);
         if (!response.ok) {
             return {
                 success: false,
-                message: result.message || 'Login failed',
+                message: result.error || 'Login failed',
             };
         }
 
@@ -92,11 +92,17 @@ export async function registerAction(
         });
 
         const result: AuthResponse = await response.json();
-
+        console.log(response);
         if (!response.ok) {
+            if (response.status === 401) {
+                return {
+                    success: false,
+                    message: "Password must contain at least one uppercase letter, one lowercase letter, one digit, and one special character",
+                };
+            }
             return {
                 success: false,
-                message: result.message || 'Registration failed',
+                message: result.error || 'Registration failed',
             };
         }
 

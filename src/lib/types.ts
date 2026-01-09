@@ -20,6 +20,7 @@ export type User = {
 /* Auth Response Type */
 export type AuthResponse = {
     message: string;
+    error?: string;
     token?: string;
     user?: User;
 };
